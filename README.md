@@ -1,50 +1,156 @@
-# Welcome to your Expo app 👋
+# Lab 6: Two-Step Registration Demo
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+## 📄 Project Metadata
+- **Author**: Harry Joseph
+- **Created**: 2025-11-01
+- **Platform**: Expo (React Native + TypeScript + Expo Router)
+- **Package Manager**: npm
+- **React Native Version**: 0.74.5
+- **Routing**: File-based via `expo-router`
 
-## Get started
+## 📌 Overview
+A two-step registration flow demonstrating navigation and parameter passing in React Native using Expo Router. Users fill out a registration form (first name, last name, email) and receive a personalized confirmation message.
 
-1. Install dependencies
+---
 
-   ```bash
-   npm install
-   ```
+## 📦 Download
 
-2. Start the app
+**Download the complete project:**
 
-   ```bash
-   npx expo start
-   ```
+[![Download ZIP](https://img.shields.io/badge/Download-Lab6__ExpoSnack.zip-blue?style=for-the-badge&logo=github)](https://github.com/hjoseph777/Lab6_ExpoSnack/archive/refs/tags/v1.zip)
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
+Or clone the repository:
 ```bash
-npm run reset-project
+git clone https://github.com/hjoseph777/Lab6_ExpoSnack.git
+cd Lab6_ExpoSnack
+git checkout v1
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+---
 
-## Learn more
+## 📥 Quick Start
 
-To learn more about developing your project with Expo, look at the following resources:
+### Prerequisites
+- Node.js ≥ 18.x
+- npm or yarn
+- Expo Go app (for mobile testing)
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+---
 
-## Join the community
+## 📸 Screenshots
 
-Join our community of developers creating universal apps.
+<div align="center">
+  <table>
+    <tr>
+      <td align="center">
+        <img src="./assets/images/placeholder1.png" alt="Home Screen" width="300"/>
+        <br />
+        <b>Home Screen</b>
+      </td>
+      <td align="center">
+        <img src="./assets/images/placeholder2.png" alt="Registration Screen" width="300"/>
+        <br />
+        <b>Registration Screen</b>
+      </td>
+    </tr>
+    <tr>
+      <td align="center">
+        <img src="./assets/images/placeholder3.png" alt="Confirmation Screen" width="300"/>
+        <br />
+        <b>Confirmation Screen</b>
+      </td>
+      <td align="center">
+        <img src="./assets/images/placeholder4.png" alt="Explore Screen" width="300"/>
+        <br />
+        <b>Explore Screen</b>
+      </td>
+    </tr>
+  </table>
+</div>
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+---
+
+## 📁 Project Structure
+
+```
+Lab6_ExpoSnack/
+├── 📁 app/                          # File-based routing (Expo Router)
+│   ├── 🧭 _layout.tsx               # Root layout & navigation setup
+│   ├── 📝 registration.tsx          # Step 1: User registration form
+│   ├── ✅ confirmation.tsx          # Step 2: Confirmation message
+│   ├── 📄 modal.tsx                 # Modal screen
+│   └── 📁 (tabs)/                   # Tab navigation group
+│       ├── 🧭 _layout.tsx           # Tab layout configuration
+│       ├── 🏠 index.tsx             # Home/landing screen
+│       └── 🔍 explore.tsx           # Explore tab screen
+│
+├── 📁 components/                   # Reusable UI components
+│   ├── external-link.tsx            # External link component
+│   ├── hello-wave.tsx               # Animated wave component
+│   ├── haptic-tab.tsx               # Tab with haptic feedback
+│   ├── parallax-scroll-view.tsx     # Parallax scroll component
+│   ├── themed-text.tsx              # Themed text component
+│   ├── themed-view.tsx              # Themed view component
+│   └── 📁 ui/                       # UI utility components
+│       ├── collapsible.tsx          # Collapsible section
+│       └── icon-symbol.tsx          # Icon symbol components
+│
+├── 📁 constants/                    # App-wide constants
+│   └── 🎛️ theme.ts                 # Color palette & design tokens
+│
+├── 📁 hooks/                        # Custom React hooks
+│   ├── use-color-scheme.ts          # Theme detection hook
+│   ├── use-color-scheme.web.ts      # Web-specific theme hook
+│   └── use-theme-color.ts           # Theme color hook
+│
+├── 📁 assets/                       # Static assets
+│   └── 📁 images/                   # Image files & screenshots
+│
+├── 📁 scripts/                      # Utility scripts
+│   └── reset-project.js             # Project reset script
+│
+├── ⚙️ app.json                      # Expo configuration
+├── 📦 package.json                  # Dependencies & scripts
+├── 🧾 tsconfig.json                 # TypeScript settings
+├── 🔍 eslint.config.js              # Linting rules
+└── 📝 README.md                     # You are here!
+```
+
+---
+
+## 🔑 Key Files & Responsibilities
+
+| ICON | TYPE | PATH | PURPOSE |
+|------|------|------|---------|
+| 🧭 | Layout | `app/_layout.tsx` | Root navigation & theme provider |
+| 🏠 | Screen | [`app/(tabs)/index.tsx`](./app/(tabs)/index.tsx) | Home screen with demo entry point |
+| 📝 | Screen | [`app/registration.tsx`](./app/registration.tsx) | Registration form (Step 1) |
+| ✅ | Screen | [`app/confirmation.tsx`](./app/confirmation.tsx) | Confirmation message (Step 2) |
+| 🔍 | Screen | [`app/(tabs)/explore.tsx`](./app/(tabs)/explore.tsx) | Explore tab screen |
+| 🎛️ | Theme | `constants/theme.ts` | Design system & color tokens |
+| 🌗 | Hook | `hooks/use-color-scheme.ts` | Custom theme detection |
+
+---
+
+## 🎯 Core Features
+
+### Registration Flow
+1. User enters first name, last name, and email on registration screen
+2. Form data is passed via navigation parameters
+3. Confirmation screen displays personalized message with user data
+
+### Navigation
+- File-based routing using Expo Router
+- Tab navigation for main app screens
+- Stack navigation for registration flow
+- Parameter passing between screens
+
+---
+
+## 🛠️ Technologies
+
+- **React Native**: 0.74.5
+- **Expo**: ~51.0.0
+- **TypeScript**: Latest
+- **Expo Router**: File-based navigation
+- **React**: 18.2.0
